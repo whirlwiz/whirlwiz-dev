@@ -1,0 +1,2 @@
+#!/bin/sh
+python3 tools/redact_check.py --root . --config tools/redact_config.json --all-tracked --git-identity || { echo "pre-push: redaction check failed. Push aborted." >&2; exit 1; }

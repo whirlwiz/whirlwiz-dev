@@ -1,0 +1,40 @@
+# secrets and local config
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+*credentials*
+.ossutilconfig
+.aliyun/
+.wrangler/
+.dev.vars
+# editor and OS
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+# python and node
+__pycache__/
+*.pyc
+node_modules/
+# logs and scratch
+*.log
+tmp/
+scratch/
+# build output (not committed; deploy builds in CI)
+dist/
+build/
+.next/
+.cache/
+coverage/
+# raw import material never goes in git
+snapshot-raw/
+*.bak
+*.orig
+*.map
+# evidence (screenshots can hold card fragments and third-party details)
+evidence/

@@ -1,0 +1,6 @@
+{
+  "_note": "Per-repo config for tools/redact_check.py. Pinned copy of the personal-ops checker; update by PR only.",
+  "no_amounts": [],
+  "allow": [],
+  "exclude": []
+}

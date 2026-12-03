@@ -1,0 +1,13 @@
+#!/bin/sh
+# Local gate. CI is the real gate (writes through connectors and cloud sessions skip local hooks).
+root="$(git rev-parse --show-toplevel)" || exit 1
+cd "$root" || exit 1
+files="$(git diff --cached --name-only --diff-filter=ACM)"
+[ -z "$files" ] && exit 0
+# shellcheck disable=SC2086
+python3 tools/redact_check.py --root . --config tools/redact_config.json $files || { echo "pre-commit: redaction check failed." >&2; exit 1; }
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --redact || { echo "pre-commit: gitleaks found a possible secret." >&2; exit 1; }
+else
+  echo "pre-commit: gitleaks not installed; CI will still scan." >&2
+fi
