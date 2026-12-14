@@ -32,7 +32,7 @@ jobs:
             if (pr.head.repo.full_name !== context.payload.repository.full_name) return;
             const n = pr.number;
             const text = (pr.title || '') + '\n' + (pr.body || '');
-            const linked = /(?:\beco-w#\d+|github\.com\/whirlwiz\/eco-w\/issues\/\d+|^\s*ledger\s*:\s*\S+|\b(?:closes|fixes|resolves)\s+#\d+)/im.test(text);
+            const linked = /(?:\beco-w#\d+|github\.com\/whirlwiz\/eco-w\/issues\/\d+|\b(?:closes|fixes|resolves)\s+#\d+)/im.test(text);
             const marker = '<!-- ledger-unlinked -->';
             const labels = (await github.rest.issues.listLabelsOnIssue({ owner, repo, issue_number: n })).data.map((l) => l.name);
             if (linked) {
