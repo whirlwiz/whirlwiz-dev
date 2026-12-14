@@ -1,9 +1,9 @@
 name: claude
 
-# Direct coding handoff: whirlwiz (or a Grok bot using his account) tags @claude on an issue or PR comment.
-# Inert until the repo secret CLAUDE_CODE_OAUTH_TOKEN exists: without it every step is skipped, so nothing fails or runs.
-# Only comments, issues and reviews written by the whirlwiz account can trigger it. Claude opens a PR on a claude/ branch
-# and never merges; the repo's merge gate and Byte's PASS or FAIL still apply.
+# Direct coding handoff. PROPOSED, 14 Dec 2026 SGT: whirlwiz (or a Grok bot using his account) tags @claude on an issue or PR comment.
+# Inert without the secret. VERIFIED from this file, 14 Dec 2026 SGT: every step is gated on a flag set from the repo secret CLAUDE_CODE_OAUTH_TOKEN, so with no secret all steps are skipped. UNVERIFIED: that the gate behaves the same in a live run until the token exists.
+# Caller limit. VERIFIED from this file, 14 Dec 2026 SGT: the job runs only when the event sender login is whirlwiz.
+# Claude behaviour (opens a PR on a claude/ branch, never merges). PROPOSED, 14 Dec 2026 SGT: set by the prompt below; UNVERIFIED until the phase 1 @claude test with the token. The merge gate and Byte's PASS or FAIL apply regardless.
 on:
   issue_comment:
     types: [created]
