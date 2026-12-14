@@ -1,0 +1,45 @@
+name: ledger-unlinked-pr
+
+# Backstop for the log-first rule. A PR from a codex/ or claude/ branch with no ledger reference gets an unlogged
+# label and a comment. It only sees code PRs: chat-only jobs leave no PR, so they rely on the log-first rule alone.
+# Never checks out or runs PR code. Uses GITHUB_TOKEN only.
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: ledger-unlinked-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: startsWith(github.event.pull_request.head.ref, 'codex/') || startsWith(github.event.pull_request.head.ref, 'claude/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
+        env:
+          HINT: "Add a line 'Ledger: <issue reference>' to the PR description."
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request;
+            if (pr.head.repo.full_name !== context.payload.repository.full_name) return;
+            const n = pr.number;
+            const text = (pr.title || '') + '\n' + (pr.body || '');
+            const linked = /(?:\beco-w#\d+|github\.com\/whirlwiz\/eco-w\/issues\/\d+|^\s*ledger\s*:\s*\S+|\b(?:closes|fixes|resolves)\s+#\d+)/im.test(text);
+            const marker = '<!-- ledger-unlinked -->';
+            const labels = (await github.rest.issues.listLabelsOnIssue({ owner, repo, issue_number: n })).data.map((l) => l.name);
+            if (linked) {
+              if (labels.includes('unlogged')) await github.rest.issues.removeLabel({ owner, repo, issue_number: n, name: 'unlogged' });
+              return;
+            }
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: n, per_page: 100 });
+            if (comments.some((c) => c.body && c.body.startsWith(marker))) return;
+            if (!labels.includes('unlogged')) await github.rest.issues.addLabels({ owner, repo, issue_number: n, labels: ['unlogged'] });
+            await github.rest.issues.createComment({ owner, repo, issue_number: n, body: marker + '\nNo ledger reference found in this PR. ' + process.env.HINT + ' Flag only: nothing is blocked.' });
