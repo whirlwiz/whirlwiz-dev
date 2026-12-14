@@ -39,7 +39,7 @@ jobs:
               if (labels.includes('unlogged')) await github.rest.issues.removeLabel({ owner, repo, issue_number: n, name: 'unlogged' });
               return;
             }
+            if (!labels.includes('unlogged')) await github.rest.issues.addLabels({ owner, repo, issue_number: n, labels: ['unlogged'] });
             const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: n, per_page: 100 });
             if (comments.some((c) => c.body && c.body.startsWith(marker))) return;
-            if (!labels.includes('unlogged')) await github.rest.issues.addLabels({ owner, repo, issue_number: n, labels: ['unlogged'] });
             await github.rest.issues.createComment({ owner, repo, issue_number: n, body: marker + '\nNo ledger reference found in this PR. ' + process.env.HINT + ' Flag only: nothing is blocked.' });
