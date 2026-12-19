@@ -1,0 +1,37 @@
+name: merge-gate
+
+# Posts the required `merge-gate` commit status on each PR's head SHA.
+# Runs the gate code and config from the default branch only; never checks out or runs PR code.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  issue_comment:
+    types: [created, edited, deleted]
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+concurrency:
+  group: merge-gate-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    # Job name differs from the status context so the job's own check run can't satisfy the required check.
+    name: merge-gate runner
+    if: github.event_name == 'pull_request_target' || github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: .github
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
+        with:
+          script: |
+            const gate = require(`${process.env.GITHUB_WORKSPACE}/.github/merge-gate/gate.js`);
+            await gate.run({ github, context, core });

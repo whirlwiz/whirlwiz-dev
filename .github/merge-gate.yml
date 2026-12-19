@@ -1,0 +1,13 @@
+{
+  "_note": "merge-gate config. JSON (valid YAML). Read from the default branch only. Changing it needs Byte's PASS (Erica's on byte/ branches).",
+  "reviewer": "byte",
+  "self_prefix": "byte/",
+  "self_reviewer": "erica",
+  "shared": [],
+  "deny": [
+    ".github/**",
+    "AGENTS.md",
+    "tools/**"
+  ],
+  "lanes": {}
+}
