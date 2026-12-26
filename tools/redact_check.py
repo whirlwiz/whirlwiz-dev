@@ -61,7 +61,7 @@ def mask(s):
     return s[:2] + "*" * max(1, min(len(s) - 2, 6)) if len(s) > 2 else "**"
 
 def load_config(path):
-    cfg = {"work_keywords": DEFAULT_WORK, "work_allow_lines": DEFAULT_WORK_ALLOW, "no_amounts": [], "allow": [], "extra_name_patterns": []}
+    cfg = {"work_keywords": DEFAULT_WORK, "work_allow_lines": DEFAULT_WORK_ALLOW, "no_amounts": [], "allow": [], "extra_name_patterns": [], "allow_emails": []}
     p = path or os.path.join(HERE, "redact_config.json")
     if os.path.exists(p):
         with open(p, encoding="utf-8") as f: cfg.update(json.load(f))
@@ -75,6 +75,7 @@ def scan_text(rel, text, cfg):
     gm = [re.compile(p, re.I) for p in GMAIL_WARN]
     work = [re.compile(re.escape(k), re.I) for k in cfg["work_keywords"]]
     no_amt = any(fnmatch.fnmatch(rel, g) for g in cfg["no_amounts"])
+    allow_emails = {e.lower() for e in cfg.get("allow_emails", [])}
     for n, line in enumerate(text.split("\n"), 1):
         if any(a.search(line) for a in allow): continue
         for r in names:
@@ -82,7 +83,7 @@ def scan_text(rel, text, cfg):
         for r in gm:
             for m in r.finditer(line): hits.append(("warn", "name", n, mask(m.group()) + " (handle: use [Carousell Gmail])"))
         for m in EMAIL.finditer(line):
-            if not EMAIL_ALLOW.search(m.group()): hits.append(("error", "email", n, mask(m.group())))
+            if not (EMAIL_ALLOW.search(m.group()) or m.group().lower() in allow_emails): hits.append(("error", "email", n, mask(m.group())))
         for r in (PHONE_SG, PHONE_INTL):
             for m in r.finditer(line):
                 if m.group().strip(): hits.append(("error", "phone", n, mask(m.group())))
