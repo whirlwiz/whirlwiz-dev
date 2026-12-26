@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://player.twitch.tv/js/embed/v1.js; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://player.twitch.tv https://player.kick.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Multiview</title>
+<meta name="description" content="Watch up to four YouTube, Twitch and Kick streams side by side, all with sound. Mute any screen. Idea, spec and testing by whirlwiz. Built with Claude by Anthropic.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#url">Skip to the paste box</a>
+
+<main id="main" class="app is-empty">
+  <header class="topbar">
+    <a href="https://whirlwiz.dev/" class="brand" aria-label="whirlwiz">
+      <img src="assets/logo.png" alt="" width="40" height="40">
+    </a>
+    <h1 class="wordmark">Multiview</h1>
+
+    <form class="paste" id="paste" autocomplete="off" hidden>
+      <label class="visually-hidden" for="url">Paste a YouTube, Twitch or Kick link</label>
+      <input class="paste-input" id="url" name="url" type="text" inputmode="url" spellcheck="false"
+        placeholder="Paste a stream URL" aria-describedby="status hint">
+      <button class="paste-btn" type="submit">Add<span class="visually-hidden"> screen</span></button>
+    </form>
+
+    <div class="tools">
+      <button class="share-btn" id="share" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Copy share link
+      </button>
+      <input class="share-out" id="shareUrl" type="text" readonly hidden aria-label="Share link">
+    </div>
+  </header>
+
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <section class="stage" aria-label="Screens">
+    <div class="empty" id="empty">
+      <div class="empty-art" aria-hidden="true">
+        <span class="art-tile art-on"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="art-tile art-on"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="art-tile art-on"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="art-tile art-off"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      </div>
+      <p class="lede">Up to four streams in one grid, all with sound. <span>Mute any screen.</span></p>
+      <p class="hint" id="hint">YouTube videos and lives · Twitch channels and videos · Kick live channels</p>
+      <noscript>
+        <p class="nojs">Multiview needs JavaScript to show the YouTube, Twitch and Kick players. Turn it on and reload, or open your links on YouTube, Twitch or Kick directly.</p>
+      </noscript>
+    </div>
+
+    <button class="start-btn" id="start" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Start with sound
+    </button>
+    <ol class="grid" id="grid" data-count="0"></ol>
+    <p class="visually-hidden" id="keys" hidden>Every screen has its own sound switch. Press 1 to 4 to mute or unmute a screen.</p>
+  </section>
+
+  <footer class="credit">Idea, spec and testing by whirlwiz. Built with Claude by Anthropic.</footer>
+</main>
+</body>
+</html>
