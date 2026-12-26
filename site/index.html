@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>whirlwiz — playful things for the web</title>
+<meta name="description" content="hi, I'm whirlwiz! playful things for the web.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cpath fill='%236101d1' fill-rule='evenodd' d='M28.19 86.87C24.6 86.72 17.82 85.41 16 84.5C15.76 84.38 15.34 84.21 15.06 84.13C12.31 83.28 8.05 80.47 5.59 77.87C3.26 75.43 1.8 73.02 0.94 70.18C0.72 69.47 0.52 69.06 0.31 68.9L-0 68.65L-0 64.96L0 61.27L0.36 60.91C0.58 60.69 0.77 60.31 0.87 59.87C2.52 52.78 10.26 43.64 18.95 38.52C19.22 38.36 19.77 38.03 20.19 37.79C30.97 31.41 45.77 28.79 57.31 31.2C58.56 31.46 61.1 32.23 61.68 32.53C61.94 32.66 62.39 32.86 62.68 32.95C65.24 33.86 68.12 36.64 69.28 39.33L69.81 40.56L69.81 42.69L69.8 44.81L69.33 46.06C68.58 48.05 67.73 49.34 65.05 52.52C64.22 53.5 62.64 55.44 61.54 56.81C56.9 62.62 56.13 62.26 55.06 53.75C54.42 48.62 53.1 46.43 50.28 45.8C47.9 45.27 45.75 46.03 43.52 48.18C42.3 49.36 40.19 52.1 37.81 55.6C36 58.26 35.73 58.64 34.96 59.61C34.1 60.68 33.63 61 32.93 61C31.55 61 31.3 59.72 31.63 54.45C31.71 53.07 31.75 51.51 31.71 50.98C31.19 44.26 21.52 43.88 17.72 50.44C15.8 53.75 15.76 60.87 17.64 65.59C17.84 66.1 18 66.58 18 66.66C18.01 66.74 18.15 67.09 18.32 67.44C18.5 67.78 18.75 68.34 18.89 68.69C20.27 72.08 23.91 75.31 26.99 75.88C32.12 76.82 36.05 74.29 40.93 66.88C41.54 65.95 42.19 64.96 42.37 64.69C42.56 64.41 42.86 63.91 43.06 63.56C44.55 60.92 45.28 61.24 45.88 64.78C48.67 81.1 61.26 77.44 74.48 56.47C75.7 54.52 78.66 48.82 78.94 47.88C78.99 47.7 79.22 47.11 79.44 46.56C85.41 32.18 81.21 20.43 68.79 16.74C62.46 14.85 51.52 15.73 44.56 18.68C42.14 19.7 42.47 18.51 45.08 16.84C51.37 12.82 56.21 10.8 62.25 9.69C69.65 8.33 77.87 9.35 83.19 12.28C89.25 15.63 93.6 21.36 95.02 27.88C95.29 29.08 95.66 30 95.88 30C95.96 30 96 31.75 96 34.81C96 38.11 95.96 39.62 95.87 39.62C95.64 39.63 95.26 40.66 95 42.01C94.7 43.6 93.88 46.34 93.38 47.5C93.17 47.97 93 48.4 93 48.45C93 48.71 91.07 52.58 90.27 53.94C86.42 60.47 80.49 67.04 73.83 72.19C72.45 73.26 69.23 75.51 68.19 76.14C67.19 76.75 65.31 77.86 64.69 78.21C63.85 78.68 59.62 80.76 58.69 81.16C55.66 82.44 53.23 83.32 50.81 84C50.12 84.2 49.4 84.42 49.21 84.49C48.65 84.7 43.84 85.71 42.31 85.93C38.31 86.51 36.18 86.76 34.76 86.82C31.48 86.94 30.25 86.95 28.19 86.87Z'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+:root{
+  --page:#f7ece6;
+  --ink:#0b0b0d;
+  --white:#fff;
+  --muted:#55555c;
+  --text:#f4f6fb;
+  --text-soft:rgba(244,246,251,.82);
+  --glass:rgba(255,255,255,.10);
+  --glass-line:rgba(255,255,255,.34);
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --spin:520ms;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI Variable Display","Segoe UI","SF Pro Display",Inter,Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;
+  /* card geometry (desktop) */
+  --c-w:240px;
+  --c-h:calc(var(--c-w) * .94);
+  --s-scale:.8;
+  --s-off:178px;   /* side cards tucked ~42px behind the centre card */
+  --radius:24px;
+  --tilt:10deg;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+html{background:var(--page);-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;min-height:100svh;
+  font-family:var(--font);color:var(--ink);
+  background:
+    radial-gradient(120% 80% at 0% 50%,#f6e3dc 0%,transparent 60%),
+    radial-gradient(120% 80% at 100% 40%,#fbf1ea 0%,transparent 60%),
+    var(--page);
+  padding:clamp(10px,3vw,48px) clamp(10px,3.7vw,62px) 0;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:999px}
+.pill :focus-visible,.filters :focus-visible{outline-color:var(--ink)}
+
+/* ---------- window ---------- */
+.window{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:max(620px,calc(100svh - clamp(10px,3vw,48px) - 52px));
+  border-radius:clamp(22px,2.6vw,34px);
+  display:flex;flex-direction:column;align-items:center;
+  color:var(--text);
+  background:#13213d url("assets/bg-night.png") 72% 100%/cover no-repeat;
+  box-shadow:0 30px 60px -30px rgba(40,30,60,.45),0 2px 6px rgba(40,30,60,.12);
+}
+/* frosted glass rim + sheen over the sky */
+.window::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 60px rgba(160,180,230,.08);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 22%);
+}
+/* soft clouds drifting behind the glass */
+.clouds{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.clouds i{
+  position:absolute;display:block;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(150,170,215,.22),rgba(150,170,215,.10) 45%,transparent 100%);
+  animation:drift 70s linear infinite alternate;
+}
+.clouds i:nth-child(1){width:46%;height:16%;left:-6%;top:30%;animation-duration:80s}
+.clouds i:nth-child(2){width:38%;height:12%;right:-4%;top:22%;animation-duration:95s;animation-direction:alternate-reverse}
+.clouds i:nth-child(3){width:52%;height:14%;left:30%;top:58%;opacity:.8;animation-duration:110s}
+.clouds i:nth-child(4){width:30%;height:10%;left:6%;top:70%;opacity:.7;animation-duration:90s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(6%)}}
+
+/* ---------- nav pill ---------- */
+.nav{margin-top:clamp(14px,2.6vw,24px);z-index:10;max-width:calc(100% - 20px)}
+.pill{
+  display:flex;align-items:center;gap:clamp(4px,1.4vw,10px);
+  background:var(--white);color:var(--ink);
+  border-radius:999px;padding:7px 8px 7px 12px;
+  box-shadow:0 6px 24px rgba(0,0,0,.18);
+}
+.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;text-decoration:none}
+.mark svg{width:38px;height:38px}
+.sep{width:1px;height:20px;background:#d6d6da;margin:0 clamp(2px,1vw,10px) 0 4px}
+.tab{
+  font-size:16px;font-weight:400;letter-spacing:-.005em;text-decoration:none;
+  padding:9px clamp(6px,1.1vw,12px);border-radius:999px;transition:font-weight .1s;
+}
+.tab[aria-current="page"]{font-weight:700}
+.tab:hover{background:#f1f1f3}
+.say{
+  margin-left:clamp(2px,1.6vw,22px);
+  background:var(--ink);color:var(--white);text-decoration:none;
+  font-size:16px;padding:10px 22px;border-radius:999px;white-space:nowrap;
+}
+.say:hover{background:#26262b}
+
+/* ---------- heading ---------- */
+.hero{text-align:center;margin-top:clamp(28px,3.2vw,44px);padding:0 16px;z-index:2}
+.eyebrow{margin:0 0 10px;font-size:17px;font-weight:300;color:var(--text-soft);letter-spacing:.01em}
+h1{
+  margin:0;font-weight:300;line-height:1.12;letter-spacing:-.025em;
+  font-size:clamp(30px,3.2vw,46px);text-shadow:0 1px 18px rgba(5,10,30,.35);
+}
+h1 span{display:block}
+
+/* Work: no visible words around the carousel; headline stays for screen readers */
+.window.is-work .hero{margin:0;padding:0;height:0}
+.window.is-work .eyebrow{display:none}
+.window.is-work h1{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- panels ---------- */
+.panels{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(18px,3vw,40px) 0 clamp(16px,2vw,28px);z-index:2}
+.panel{width:100%;display:flex;flex-direction:column;align-items:center}
+.panel[hidden]{display:none}
+.panel.enter{animation:panel-in .38s var(--ease)}
+@keyframes panel-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.glass{
+  background:linear-gradient(180deg,rgba(225,232,250,.12),rgba(200,210,240,.05)),rgba(14,22,46,.22);
+  -webkit-backdrop-filter:blur(20px) saturate(105%);backdrop-filter:blur(20px) saturate(105%);
+  border:1px solid var(--glass-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px -24px rgba(0,0,0,.5);
+}
+.box{
+  width:min(826px,calc(100% - 32px));min-height:clamp(200px,20vw,284px);
+  border-radius:clamp(26px,3vw,42px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(24px,3vw,40px) clamp(20px,5vw,90px);text-align:center;
+}
+.about-text{margin:0;font-weight:300;font-size:clamp(21px,2.5vw,36px);line-height:1.38;letter-spacing:-.01em;max-width:620px;text-wrap:balance}
+.contact-list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(14px,2vw,30px)}
+.contact-list a{font-weight:300;font-size:clamp(24px,3.1vw,46px);letter-spacing:-.015em;text-decoration:none;border-radius:12px;overflow-wrap:anywhere}
+.contact-list a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+
+/* ---------- carousel ---------- */
+.carousel{position:relative;width:100%;height:calc(var(--c-h) + 48px);touch-action:pan-y;outline:none;user-select:none;-webkit-user-select:none}
+.carousel:focus-visible .card.pos-c{outline:2px solid #fff;outline-offset:5px}
+.track{list-style:none;margin:0;padding:0;position:absolute;inset:0;perspective:1100px;perspective-origin:50% 50%}
+.card{
+  position:absolute;left:50%;top:50%;
+  width:var(--c-w);height:var(--c-h);margin:calc(var(--c-h)/-2) 0 0 calc(var(--c-w)/-2);
+  border-radius:var(--radius);overflow:hidden;
+  border:1px solid rgba(255,255,255,.26);
+  transition:transform var(--spin) var(--ease),opacity var(--spin) var(--ease),filter var(--spin) var(--ease),box-shadow var(--spin) var(--ease);
+  will-change:transform;
+}
+.card.pos-c{z-index:3;transform:translateX(0) rotateY(0deg) scale(1);box-shadow:0 28px 60px -18px rgba(2,6,20,.55),0 10px 30px -10px rgba(2,6,20,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.card.pos-l{z-index:2;transform:translateX(calc(var(--s-off) * -1)) rotateY(var(--tilt)) scale(var(--s-scale));cursor:pointer;opacity:.9}
+.card.pos-r{z-index:2;transform:translateX(var(--s-off)) rotateY(calc(var(--tilt) * -1)) scale(var(--s-scale));cursor:pointer;opacity:.9}
+.card.pos-l,.card.pos-r{box-shadow:0 20px 44px -20px rgba(2,6,20,.45),inset 0 1px 0 rgba(255,255,255,.14)}
+.card.pos-out{z-index:1;transform:translateX(0) rotateY(0deg) scale(0);visibility:hidden;pointer-events:none;
+  transition:transform var(--spin) var(--ease),box-shadow var(--spin) var(--ease),visibility 0s linear var(--spin)}
+.nudge[hidden]{display:none}
+.card.project{background:#0b5a1c}
+/* artwork fills the card, centred crop */
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;pointer-events:none}
+.float{
+  position:absolute;bottom:9px;left:9px;z-index:1;
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  padding:4px 8px 5px;border-radius:10px;color:#fff;line-height:1.1;
+  background:rgba(14,20,38,.42);
+  -webkit-backdrop-filter:blur(12px) saturate(120%);backdrop-filter:blur(12px) saturate(120%);
+  border:1px solid rgba(255,255,255,.3);
+  box-shadow:0 4px 14px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.card-link{position:absolute;inset:0;z-index:2;border-radius:inherit;cursor:pointer;-webkit-user-drag:none}
+.card-link:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:calc(var(--radius) - 2px)}
+.card.pos-l .card-link,.card.pos-r .card-link{cursor:inherit}
+.card.pos-r .float{left:auto;right:9px;align-items:flex-end}
+.title{font-size:11.5px;font-weight:600;letter-spacing:-.005em}
+.tag{font-size:9.5px;font-weight:500;letter-spacing:.01em;color:rgba(255,255,255,.88)}
+.soon .float{top:9px;bottom:auto;padding:5px 10px;border-radius:999px;background:rgba(14,20,38,.5)}
+.soon .title{font-weight:500;font-size:12px}
+/* soft abstract colour art, CSS gradients only */
+.art-sunset{
+  background:
+    radial-gradient(120% 90% at 110% 10%,rgba(255,170,90,.95),transparent 55%),
+    radial-gradient(90% 80% at 85% 85%,rgba(255,90,140,.9),transparent 60%),
+    radial-gradient(140% 120% at -10% 60%,rgba(120,70,230,.95),transparent 62%),
+    radial-gradient(60% 50% at 40% 40%,rgba(255,140,200,.55),transparent 70%),
+    linear-gradient(135deg,#6a3df0 0%,#c44bd8 40%,#ff6a8a 70%,#ffa25a 100%);
+}
+.art-lagoon{
+  background:
+    radial-gradient(110% 90% at -10% 0%,rgba(90,240,220,.9),transparent 55%),
+    radial-gradient(90% 80% at 110% 100%,rgba(40,90,240,.95),transparent 60%),
+    radial-gradient(70% 60% at 60% 35%,rgba(120,200,255,.6),transparent 70%),
+    linear-gradient(160deg,#16c2b0 0%,#1f8fd8 45%,#2a4fe0 75%,#3a2fb8 100%);
+}
+.art-sunset::after,.art-lagoon::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 40%);
+}
+.nudge{
+  position:absolute;top:50%;z-index:4;width:44px;height:44px;margin-top:-22px;border-radius:50%;
+  border:1px solid var(--glass-line);color:#fff;background:rgba(12,16,30,.45);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font:inherit;font-size:20px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.nudge:focus-visible{opacity:1;pointer-events:auto}
+.nudge.prev{left:12px}.nudge.next{right:12px}
+
+/* ---------- filters ---------- */
+.filters{z-index:10;margin:0 16px clamp(28px,2.6vw,44px);max-width:calc(100% - 20px)}
+.filters[hidden]{visibility:hidden}
+.filters .pill{padding:6px;gap:clamp(0px,1vw,10px)}
+.chip{
+  font:inherit;font-size:16px;color:#6f6f76;background:none;border:0;cursor:pointer;
+  padding:9px clamp(9px,1.6vw,22px);border-radius:999px;transition:background-color .2s,color .2s;
+}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* ---------- footer ---------- */
+.credit{margin:0;padding:14px 16px 18px;text-align:center;font-size:13px;color:var(--muted)}
+
+/* ---------- small screens ---------- */
+@media (min-width:821px) and (max-height:880px){
+  .hero{margin-top:26px}
+  .panels{padding:20px 0 16px}
+    .filters{margin-bottom:26px}
+}
+@media (max-width:560px){
+  :root{--c-w:214px;--s-scale:.74;--s-off:102px;--radius:22px}
+  .pill{padding:5px 5px 5px 6px;gap:0}
+  .mark{width:34px;height:34px}.mark svg{width:30px;height:30px}
+  .sep{display:none}
+  .tab{font-size:15px;padding:8px 7px}
+  .say{font-size:15px;padding:9px 13px;margin-left:4px}
+  .eyebrow{font-size:15px}
+  h1{font-size:clamp(22px,7vw,30px)}
+  .soon .title{font-size:11.5px}
+  .float{bottom:7px;left:7px;padding:4px 7px 5px}
+  .soon .float{top:7px}
+  .card.pos-r .float{right:7px}
+  .card.pos-l,.card.pos-r{opacity:.85}
+  .chip{font-size:14px;padding:8px 9px}
+  .title{font-size:11px}
+  .tag{font-size:9px}
+}
+@media (max-width:360px){
+  .tab{padding:8px 5px;font-size:14px}.say{padding:9px 10px;font-size:14px}.chip{padding:8px 6px;font-size:13px}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  :root{--spin:0ms}
+  .clouds i{animation:none}
+  .panel.enter{animation:none}
+  .card,.chip,.nudge{transition:none}
+}
+</style>
+</head>
+<body>
+<main class="window" id="top">
+  <div class="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <nav class="nav" aria-label="Main">
+    <div class="pill">
+      <a class="mark" href="#work" data-tab="work" aria-label="whirlwiz, home">
+        <svg viewBox="0 0 96 96" aria-hidden="true"><path fill="#6101d1" fill-rule="evenodd" d="M28.19 86.87C24.6 86.72 17.82 85.41 16 84.5C15.76 84.38 15.34 84.21 15.06 84.13C12.31 83.28 8.05 80.47 5.59 77.87C3.26 75.43 1.8 73.02 0.94 70.18C0.72 69.47 0.52 69.06 0.31 68.9L-0 68.65L-0 64.96L0 61.27L0.36 60.91C0.58 60.69 0.77 60.31 0.87 59.87C2.52 52.78 10.26 43.64 18.95 38.52C19.22 38.36 19.77 38.03 20.19 37.79C30.97 31.41 45.77 28.79 57.31 31.2C58.56 31.46 61.1 32.23 61.68 32.53C61.94 32.66 62.39 32.86 62.68 32.95C65.24 33.86 68.12 36.64 69.28 39.33L69.81 40.56L69.81 42.69L69.8 44.81L69.33 46.06C68.58 48.05 67.73 49.34 65.05 52.52C64.22 53.5 62.64 55.44 61.54 56.81C56.9 62.62 56.13 62.26 55.06 53.75C54.42 48.62 53.1 46.43 50.28 45.8C47.9 45.27 45.75 46.03 43.52 48.18C42.3 49.36 40.19 52.1 37.81 55.6C36 58.26 35.73 58.64 34.96 59.61C34.1 60.68 33.63 61 32.93 61C31.55 61 31.3 59.72 31.63 54.45C31.71 53.07 31.75 51.51 31.71 50.98C31.19 44.26 21.52 43.88 17.72 50.44C15.8 53.75 15.76 60.87 17.64 65.59C17.84 66.1 18 66.58 18 66.66C18.01 66.74 18.15 67.09 18.32 67.44C18.5 67.78 18.75 68.34 18.89 68.69C20.27 72.08 23.91 75.31 26.99 75.88C32.12 76.82 36.05 74.29 40.93 66.88C41.54 65.95 42.19 64.96 42.37 64.69C42.56 64.41 42.86 63.91 43.06 63.56C44.55 60.92 45.28 61.24 45.88 64.78C48.67 81.1 61.26 77.44 74.48 56.47C75.7 54.52 78.66 48.82 78.94 47.88C78.99 47.7 79.22 47.11 79.44 46.56C85.41 32.18 81.21 20.43 68.79 16.74C62.46 14.85 51.52 15.73 44.56 18.68C42.14 19.7 42.47 18.51 45.08 16.84C51.37 12.82 56.21 10.8 62.25 9.69C69.65 8.33 77.87 9.35 83.19 12.28C89.25 15.63 93.6 21.36 95.02 27.88C95.29 29.08 95.66 30 95.88 30C95.96 30 96 31.75 96 34.81C96 38.11 95.96 39.62 95.87 39.62C95.64 39.63 95.26 40.66 95 42.01C94.7 43.6 93.88 46.34 93.38 47.5C93.17 47.97 93 48.4 93 48.45C93 48.71 91.07 52.58 90.27 53.94C86.42 60.47 80.49 67.04 73.83 72.19C72.45 73.26 69.23 75.51 68.19 76.14C67.19 76.75 65.31 77.86 64.69 78.21C63.85 78.68 59.62 80.76 58.69 81.16C55.66 82.44 53.23 83.32 50.81 84C50.12 84.2 49.4 84.42 49.21 84.49C48.65 84.7 43.84 85.71 42.31 85.93C38.31 86.51 36.18 86.76 34.76 86.82C31.48 86.94 30.25 86.95 28.19 86.87Z"/></svg>
+      </a>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="tab" href="#work" data-tab="work">Work</a>
+      <a class="tab" href="#about" data-tab="about">About</a>
+      <a class="tab" href="#contact" data-tab="contact">Contact</a>
+      <a class="say" href="mailto:whirlwiz@gmail.com">Say hi</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <p class="eyebrow" id="eyebrow">Work</p>
+    <h1><span>hi, I'm whirlwiz!</span><span>playful things for the web.</span></h1>
+  </header>
+
+  <div class="panels">
+    <section class="panel" id="panel-work" data-panel="work" aria-labelledby="eyebrow">
+      <div class="carousel" id="carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Projects. Use the left and right arrow keys, swipe or click a side card to rotate.">
+        <ul class="track">
+          <li class="card project" data-cat="games" aria-roledescription="slide" aria-label="Goal Rush">
+            <img draggable="false" src="assets/goal-rush-thumb.webp" width="600" height="750" alt="Goal Rush artwork: a bold yellow GOAL! burst with a football on a floodlit pitch." decoding="async">
+            <span class="float"><span class="title">Goal Rush</span><span class="tag">Live scores</span></span>
+            <a class="card-link" href="goal-rush/" draggable="false" aria-label="Open Goal Rush"></a>
+          </li>
+          <li class="card project" data-cat="tools" data-front aria-roledescription="slide" aria-label="Multiview" style="background:#000">
+            <img draggable="false" src="assets/multiview-thumb.webp" width="600" height="750" alt="Multiview artwork: four illustrated screens in a grid, a crystal map, a night race track, a floodlit stadium and a neon stage, each with a sound button." decoding="async">
+            <span class="float"><span class="title">Multiview</span></span>
+            <a class="card-link" href="multiview/" draggable="false" aria-label="Open Multiview"></a>
+          </li>
+          <li class="card project" data-cat="experiments" aria-roledescription="slide" aria-label="Moon 404" style="background:#0a1530">
+            <img draggable="false" src="assets/moon-404-thumb.webp" width="600" height="750" alt="Moon 404 artwork: a ring of fireflies forms a 0 above a full moon half set behind a grassy ridge." decoding="async">
+            <span class="float"><span class="title">Moon 404</span></span>
+            <a class="card-link" href="moon-404/" draggable="false" aria-label="Open Moon 404"></a>
+          </li>
+        </ul>
+        <button class="nudge prev" type="button" aria-label="Previous project">‹</button>
+        <button class="nudge next" type="button" aria-label="Next project">›</button>
+      </div>
+      <p class="sr-only" id="live" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" id="panel-about" data-panel="about" aria-labelledby="eyebrow" hidden>
+      <div class="box glass">
+        <p class="about-text">I like ideas that make people go “wait, do that again.” I turn everyday frustrations into small, playful tools, mostly concepts, built with AI.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-contact" data-panel="contact" aria-labelledby="eyebrow" hidden>
+      <div class="box glass">
+        <ul class="contact-list">
+          <li><a href="mailto:whirlwiz@gmail.com">whirlwiz@gmail.com</a></li>
+          <li><a href="https://x.com/whirlwiz" rel="noopener noreferrer" target="_blank">@whirlwiz on X</a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <div class="filters" id="filters" role="group" aria-label="Filter projects">
+    <div class="pill">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="tools" aria-pressed="false">Tools</button>
+      <button class="chip" type="button" data-filter="games" aria-pressed="false">Games</button>
+      <button class="chip" type="button" data-filter="data" aria-pressed="false">Data</button>
+      <button class="chip" type="button" data-filter="experiments" aria-pressed="false">Experiments</button>
+    </div>
+  </div>
+</main>
+
+<p class="credit">Idea, spec and testing by whirlwiz. Built with Claude by Anthropic.</p>
+
+<script>
+(function(){
+  "use strict";
+  var TABS = { work:"Work", about:"About", contact:"Contact" };
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- tabs ---------- */
+  var eyebrow = document.getElementById("eyebrow");
+  var filters = document.getElementById("filters");
+  var win = document.querySelector(".window");
+  var current = null;
+
+  function show(name){
+    if(!TABS[name]) name = "work";
+    if(name === current) return;
+    current = name;
+    eyebrow.textContent = TABS[name];
+    document.querySelectorAll(".tab").forEach(function(t){
+      if(t.dataset.tab === name) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current");
+    });
+    document.querySelectorAll(".panel").forEach(function(p){
+      var on = p.dataset.panel === name;
+      p.hidden = !on;
+      p.classList.remove("enter");
+      if(on && !reduce.matches){ void p.offsetWidth; p.classList.add("enter"); }
+    });
+    filters.hidden = name !== "work";
+    win.classList.toggle("is-work", name === "work");
+    document.title = (name === "work" ? "" : TABS[name] + " · ") + "whirlwiz — playful things for the web";
+  }
+  document.querySelectorAll("[data-tab]").forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      var name = a.dataset.tab;
+      if(location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+      show(name);
+    });
+  });
+  window.addEventListener("hashchange", function(){ show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
+
+  /* ---------- carousel ---------- */
+  /* Works for any number of cards. Only cards that match the filter are in the ring;
+     the rest are tucked out of sight behind the centre card (not visible, not focusable). */
+  var carousel = document.getElementById("carousel");
+  var cards = Array.prototype.slice.call(carousel.querySelectorAll(".card"));
+  var nudges = Array.prototype.slice.call(carousel.querySelectorAll(".nudge"));
+  var live = document.getElementById("live");
+  var front = carousel.querySelector(".card[data-front]") || cards[0];   /* Multiview starts in front */
+  var ring = cards.slice();          /* visible cards, in page order */
+  var ci = ring.indexOf(front);      /* index of the centre card in the ring */
+  var twoSide = "pos-r";             /* with two cards, which side the other one sits on */
+  var busy = false;
+  var POS = ["pos-l","pos-c","pos-r","pos-out"];
+  function centre(){ return ring[ci]; }
+  function layout(){
+    var n = ring.length, c = centre();
+    cards.forEach(function(card){
+      var pos = "pos-out", k = ring.indexOf(card);
+      if(card === c) pos = "pos-c";
+      else if(k >= 0 && n === 2) pos = twoSide;
+      else if(k >= 0 && n >= 3){
+        if(k === (ci + n - 1) % n) pos = "pos-l";
+        else if(k === (ci + 1) % n) pos = "pos-r";
+      }
+      POS.forEach(function(p){ card.classList.toggle(p, p === pos); });
+      var isFront = pos === "pos-c";
+      card.setAttribute("aria-hidden", isFront ? "false" : "true");
+      var link = card.querySelector(".card-link");
+      if(link) link.tabIndex = isFront ? 0 : -1;   /* only the centre card's link is reachable */
+    });
+    nudges.forEach(function(b){ b.hidden = n < 2; b.disabled = n < 2; });
+  }
+  function announce(){
+    var c = centre();
+    if(c) live.textContent = c.getAttribute("aria-label") + " in front.";
+  }
+  function settle(){
+    busy = true;
+    var ms = reduce.matches ? 0 : parseFloat(getComputedStyle(cards[0]).transitionDuration) * 1000 || 0;
+    setTimeout(function(){ busy = false; }, ms + 40);
+  }
+  /* dir +1: right card comes to centre; -1: left card comes to centre. One motion at a time. */
+  function rotate(dir){
+    var n = ring.length;
+    if(busy || n < 2) return false;
+    if(n === 2){
+      var from = twoSide;                         /* the other card comes in from its side, */
+      twoSide = from === "pos-r" ? "pos-l" : "pos-r";   /* and the old centre leaves on the opposite side */
+    }
+    ci = (ci + (dir > 0 ? 1 : -1) + n) % n;
+    layout(); announce(); settle();
+    return true;
+  }
+  function bringToFront(card){
+    if(card === centre()) return false;
+    if(card.classList.contains("pos-l")) return rotate(-1);
+    if(card.classList.contains("pos-r")) return rotate(1);
+    return false;
+  }
+  cards.forEach(function(c){
+    c.addEventListener("click", function(e){
+      var link = e.target.closest && e.target.closest(".card-link");
+      /* a side card only rotates; its link (if any) does not navigate */
+      if(link && (centre() !== c || moved || busy)) e.preventDefault();
+      if(!moved) bringToFront(c);
+    });
+  });
+  carousel.querySelector(".prev").addEventListener("click", function(){ rotate(-1); });
+  carousel.querySelector(".next").addEventListener("click", function(){ rotate(1); });
+  /* Enter on the focused carousel opens the centre card when it has a page */
+  carousel.addEventListener("keydown", function(e){
+    if(e.key !== "Enter" || e.target !== carousel) return;
+    var link = centre() && centre().querySelector(".card-link");
+    if(link){ e.preventDefault(); location.href = link.href; }
+  });
+  /* Left/Right rotate while Work is showing, wherever focus is, except in text fields */
+  document.addEventListener("keydown", function(e){
+    if(current !== "work" || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if(e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    var t = e.target;
+    if(t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    e.preventDefault();
+    rotate(e.key === "ArrowRight" ? 1 : -1);
+  });
+  /* swipe */
+  var startX = null, startY = 0, moved = false;
+  carousel.addEventListener("pointerdown", function(e){ startX = e.clientX; startY = e.clientY; moved = false; });
+  carousel.addEventListener("pointerup", function(e){
+    if(startX === null) return;
+    var dx = e.clientX - startX, dy = e.clientY - startY;
+    startX = null;
+    if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){
+      moved = true;
+      rotate(dx < 0 ? 1 : -1);
+      setTimeout(function(){ moved = false; }, 0);
+    }
+  });
+  carousel.addEventListener("pointercancel", function(){ startX = null; });
+
+  /* ---------- filters ---------- */
+  /* A filter shows only its matching cards. A chip with no matching card is hidden;
+     it comes back by itself once a card carries that category (data-cat). */
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  function matches(card, f){ var c = card.dataset.cat; return f === "all" || c === "*" || c === f; }
+  chips.forEach(function(chip){
+    var f = chip.dataset.filter;
+    chip.hidden = f !== "all" && !cards.some(function(c){ return c.dataset.cat === f; });
+    chip.addEventListener("click", function(){
+      if(chip.getAttribute("aria-pressed") === "true") return;
+      chips.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      var keep = centre();
+      ring = cards.filter(function(c){ return matches(c, f); });
+      /* All: Multiview in front. Otherwise keep the front card if it still matches, else the first match. */
+      var next = f === "all" ? front : (ring.indexOf(keep) >= 0 ? keep : ring[0]);
+      ci = Math.max(0, ring.indexOf(next));
+      twoSide = "pos-r";
+      layout(); announce(); settle();
+    });
+  });
+  layout();
+})();
+</script>
+</body>
+</html>
