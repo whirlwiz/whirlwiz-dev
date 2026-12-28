@@ -291,7 +291,12 @@ h1 span{display:block}
             <span class="float"><span class="title">Goal Rush</span><span class="tag">Live scores</span></span>
             <a class="card-link" href="goal-rush/" draggable="false" aria-label="Open Goal Rush"></a>
           </li>
-          <li class="card project" data-cat="tools" data-front aria-roledescription="slide" aria-label="Multiview" style="background:#000">
+          <li class="card project" data-cat="data" data-front aria-roledescription="slide" aria-label="Rain Window SG" style="background:#0a1426">
+            <img draggable="false" src="assets/rain-window-thumb.webp" width="600" height="750" alt="Rain Window SG artwork: a glowing blue raindrop over deep blue rain-radar storm cells and falling rain at night." decoding="async">
+            <span class="float"><span class="title">Rain Window SG</span><span class="tag">Rain map</span></span>
+            <a class="card-link" href="https://rain-window.whirlwiz.dev/" draggable="false" aria-label="Open Rain Window SG"></a>
+          </li>
+          <li class="card project" data-cat="tools" aria-roledescription="slide" aria-label="Multiview" style="background:#000">
             <img draggable="false" src="assets/multiview-thumb.webp" width="600" height="750" alt="Multiview artwork: four illustrated screens in a grid, a crystal map, a night race track, a floodlit stadium and a neon stage, each with a sound button." decoding="async">
             <span class="float"><span class="title">Multiview</span></span>
             <a class="card-link" href="multiview/" draggable="false" aria-label="Open Multiview"></a>
@@ -385,7 +390,7 @@ h1 span{display:block}
   var cards = Array.prototype.slice.call(carousel.querySelectorAll(".card"));
   var nudges = Array.prototype.slice.call(carousel.querySelectorAll(".nudge"));
   var live = document.getElementById("live");
-  var front = carousel.querySelector(".card[data-front]") || cards[0];   /* Multiview starts in front */
+  var front = carousel.querySelector(".card[data-front]") || cards[0];   /* Rain Window SG starts in front */
   var ring = cards.slice();          /* visible cards, in page order */
   var ci = ring.indexOf(front);      /* index of the centre card in the ring */
   var twoSide = "pos-r";             /* with two cards, which side the other one sits on */
@@ -490,7 +495,7 @@ h1 span{display:block}
       chips.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
       var keep = centre();
       ring = cards.filter(function(c){ return matches(c, f); });
-      /* All: Multiview in front. Otherwise keep the front card if it still matches, else the first match. */
+      /* All: the data-front card in front. Otherwise keep the front card if it still matches, else the first match. */
       var next = f === "all" ? front : (ring.indexOf(keep) >= 0 ? keep : ring[0]);
       ci = Math.max(0, ring.indexOf(next));
       twoSide = "pos-r";
