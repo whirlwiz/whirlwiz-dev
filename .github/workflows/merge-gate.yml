@@ -14,15 +14,24 @@ permissions:
   statuses: write
 
 concurrency:
-  group: merge-gate-${{ github.event.pull_request.number || github.event.issue.number }}
+  # Ignored comments must not cancel an active evaluation of the required check.
+  group: ${{ (github.event_name == 'pull_request_target' || (github.event_name == 'issue_comment' && github.event.issue.pull_request && (github.event.comment.user.login == 'chatgpt-codex-connector[bot]' || contains(github.event.comment.body, 'REVIEW:') || contains(github.event.comment.body, 'LANE-CHECK:') || contains(github.event.comment.body, 'LANE-REVIEWER:') || contains(github.event.comment.body, 'OWNER-YES:') || (github.event.action == 'edited' && (contains(github.event.changes.body.from, 'REVIEW:') || contains(github.event.changes.body.from, 'LANE-CHECK:') || contains(github.event.changes.body.from, 'LANE-REVIEWER:') || contains(github.event.changes.body.from, 'OWNER-YES:')))))) && format('merge-gate-{0}', github.event.pull_request.number || github.event.issue.number) || format('merge-gate-ignored-{0}', github.run_id) }}
   cancel-in-progress: true
 
 jobs:
   gate:
     # Job name differs from the status context so the job's own check run can't satisfy the required check.
     name: merge-gate runner
-    if: github.event_name == 'pull_request_target' || github.event.issue.pull_request
-    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event_name == 'issue_comment' && github.event.issue.pull_request &&
+      (github.event.comment.user.login == 'chatgpt-codex-connector[bot]' ||
+      contains(github.event.comment.body, 'REVIEW:') ||
+      contains(github.event.comment.body, 'LANE-CHECK:') ||
+      contains(github.event.comment.body, 'LANE-REVIEWER:') ||
+      contains(github.event.comment.body, 'OWNER-YES:') ||
+      (github.event.action == 'edited' && (contains(github.event.changes.body.from, 'REVIEW:') || contains(github.event.changes.body.from, 'LANE-CHECK:') || contains(github.event.changes.body.from, 'LANE-REVIEWER:') || contains(github.event.changes.body.from, 'OWNER-YES:')))))
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
